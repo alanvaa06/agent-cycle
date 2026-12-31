@@ -1,4 +1,20 @@
+<div align="center">
+
 # agent-cycle
+
+**The complete construction cycle of an AI agent, as a gated Claude Code pipeline: design, spec, evals, build, skills, interop, ship.**
+
+[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-d97757?logo=anthropic&logoColor=white)](.claude-plugin/plugin.json)
+[![Version](https://img.shields.io/badge/version-0.13.1-blue)](CHANGELOG.md)
+[![Skills](https://img.shields.io/badge/skills-11-8b5cf6)](skills/)
+[![Evals first](https://img.shields.io/badge/discipline-evals%20first-f59e0b)](#core-contracts)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+[Install](#install) · [The cycle](#the-production-cycle) · [Skills at a glance](#skills-at-a-glance) · [The 11 skills](#the-11-skills-in-plain-words) · [Core contracts](#core-contracts) · [Versioning](#versioning)
+
+</div>
+
+---
 
 Claude Code plugin that runs the **complete construction cycle of an AI agent** —
 from idea to shipped, evaluated, observable production agent — as a gated,
@@ -63,6 +79,22 @@ threshold feeds `ship`). `blueprint` any time after `design` — typically after
 upstream artifact, the fix goes back to the *lowest phase whose artifact is
 wrong* (version bump → surgical staleness → re-approve). The builder never
 edits evals or specs — that path is mechanically blocked.
+
+## Skills at a glance
+
+| Skill | Kind | Produces |
+| --- | --- | --- |
+| `design` | Phase 1 | `design.md`: what the agent is, how success is measured, the chosen stack |
+| `spec` | Phase 2 | `spec.md`: exact behavior, tools and their risk tiers, security |
+| `evals` | Phase 3 | `evals/`: the exams, written before code and red by design |
+| `build` | Phase 4 | `src/` + runner: code until the suite is green, with an anti-gaming lock |
+| `skills` | Phase 5, conditional | `skills.md` (none is a valid outcome) |
+| `interop` | Phase 6, conditional | `interop.md` (skip is a valid outcome) |
+| `ship` | Phase 7 | `ship-report.md`: SHIP / NO-SHIP |
+| `economics` | Horizontal | Monthly cost, break-even, token-spend alarm |
+| `blueprint` | Horizontal | One-page, client-shareable HTML |
+| `review` | Horizontal | Findings with file-and-line evidence and the phase that fixes each |
+| `refresh` | Maintenance | Re-checks the stack catalog against current docs; never commits |
 
 ## The 11 skills, in plain words
 
@@ -202,6 +234,10 @@ See `CHANGELOG.md` for release history.
 **Status:** v0.13.1 — all 7 phases + 3 transversals + refresh. 11 skills. Built
 skill-by-skill, each dogfooded on a real agent.
 
+## Author
+
+Alan Vazquez, CFA ([@alanvaa06](https://github.com/alanvaa06))
+
 ## License
 
-MIT — see `LICENSE`.
+MIT — see [`LICENSE`](LICENSE).
